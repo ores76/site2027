@@ -1,0 +1,8 @@
+{
+  "name": "Amicale IPT - Neural Studio",
+  "description": "Portail IA haut de gamme pour l'Institut Pasteur de Tunis, incluant le moteur Veo 3.1 pour la vidéo scientifique.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

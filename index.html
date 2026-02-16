@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="./vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+
+  <!-- SEO & Authority: Amicale Institut Pasteur de Tunis -->
+  <title>Amicale IPT | Portail d'Excellence & Solidarité Pasteur Tunis</title>
+  <meta name="description"
+    content="Découvrez le portail officiel de l'Amicale de l'Institut Pasteur de Tunis. Services de santé, vaccination rage, analyses médicales et gestion solidaire du personnel IPT." />
+  <meta name="keywords"
+    content="Institut Pasteur de Tunis, IPT, Amicale IPT, Santé Tunis, Vaccination Rage, Analyses Médicales, Solidarité Sociale, Personnel Pasteur" />
+  <meta name="author" content="Amicale IPT Innovation" />
+  <link rel="canonical" href="https://www.pasteuramicale.com/" />
+
+  <!-- Brand Aesthetics Header -->
+  <meta name="theme-color" content="#0a0f1d" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <!-- Open Graph / Meta Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Amicale Institut Pasteur de Tunis - Excellence & Solidarité" />
+  <meta property="og:description"
+    content="Espace digital d'innovation et de solidarité pour les membres de l'Institut Pasteur de Tunis." />
+  <meta property="og:url" content="https://www.pasteuramicale.com/" />
+  <meta property="og:image" content="https://www.pasteuramicale.com/brand-poster.jpg" />
+
+  <!-- Structured Data for Medical Institution -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalOrganization",
+      "name": "Amicale de l'Institut Pasteur de Tunis",
+      "url": "https://www.pasteuramicale.com",
+      "logo": "https://www.pasteuramicale.com/vite.svg",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+216-71-783-022",
+        "contactType": "Service Social",
+        "areaServed": "TN"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "13 Place Pasteur, Belvédère",
+        "addressLocality": "Tunis",
+        "postalCode": "1002",
+        "addressCountry": "TN"
+      }
+    }
+  </script>
+
+  <!-- Environment & Compatibility Shims -->
+  <script>
+    window.process = { env: { NODE_ENV: 'production' } };
+    window.global = window;
+  </script>
+
+  <!-- Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+  <!-- Core Libraries -->
+  <script src="https://cdn.tailwindcss.com?plugins=typography,line-clamp"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1/build/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+
+  <!-- Advanced Theme Engine -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            primary: { DEFAULT: '#0062ff', light: '#4d94ff', dark: '#004cc7', soft: 'rgba(0, 98, 255, 0.08)' },
+            secondary: { DEFAULT: '#00d1b2', light: '#33dac1', dark: '#00a890' },
+            slate: { 950: '#020617' },
+            pasteur: { navy: '#0a0f1d', teal: '#00d1b2', deep: '#0f172a' }
+          },
+          boxShadow: {
+            'premium': '0 25px 50px -12px rgba(0, 0, 0, 0.12)',
+            'neon': '0 0 20px rgba(0, 98, 255, 0.3)',
+            'glass': 'inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 8px 32px 0 rgba(31, 38, 135, 0.07)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Premium CSS Design System */
+    @keyframes preloader-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes pulse-glow { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.6; } }
+    
+    body {
+      background-color: #020617;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Elegant Preloader Styling */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: #020617;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
+    }
+
+    .loader-ring {
+      width: 60px;
+      height: 60px;
+      border: 2px solid rgba(0, 98, 255, 0.1);
+      border-top-color: #0062ff;
+      border-radius: 50%;
+      animation: preloader-spin 1s linear infinite;
+    }
+
+    .loader-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(0, 98, 255, 0.15), transparent 70%);
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+
+    .mesh-background {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(0, 98, 255, 0.05) 0, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(0, 209, 178, 0.05) 0, transparent 50%);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0, 98, 255, 0.2); border-radius: 10px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(0, 98, 255, 0.4); }
+
+    /* Fix for smooth transitions */
+    .app-ready #preloader { opacity: 0; visibility: hidden; pointer-events: none; }
+    .app-ready #app-container { opacity: 1; transform: translateY(0); }
+    
+    #app-container {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@19.0.0",
+      "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+      "react-router-dom": "https://esm.sh/react-router-dom@7.1.0",
+      "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.39.7",
+      "@google/genai": "https://esm.sh/@google/genai@1.20.0"
+    }
+  }
+  </script>
+</head>
+
+<body class="antialiased selection:bg-primary selection:text-white">
+  <!-- Interactive Preloader -->
+  <div id="preloader">
+    <div class="loader-glow"></div>
+    <div class="loader-ring"></div>
+    <div class="mt-8">
+      <p class="text-[10px] font-black tracking-[0.6em] text-white/40 uppercase animate-pulse">
+        Amicale Institut Pasteur
+      </p>
+    </div>
+  </div>
+
+  <!-- Dynamic Ambient Layer -->
+  <div class="mesh-background"></div>
+
+  <!-- Main Mount Point -->
+  <div id="app-container" class="min-h-screen"></div>
+
+  <script type="module" src="./index.tsx"></script>
+
+  <!-- Transition Script -->
+  <script>
+    window.addEventListener('load', () => {
+      // Small delay to ensure React has a chance to mount initial frame
+      setTimeout(() => {
+        document.body.classList.add('app-ready');
+      }, 500);
+    });
+  </script>
+</body>
+
+</html>
